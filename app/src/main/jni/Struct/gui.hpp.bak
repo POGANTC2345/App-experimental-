@@ -1,0 +1,88 @@
+#pragma once
+
+#include <EGL/egl.h>
+#include <GLES3/gl3.h>
+#include <dlfcn.h>
+#include <vector>
+
+#include "imgui.h"
+#include "imgui_impl_android.h"
+#include "imgui_impl_opengl3.h"
+#include "Struct/Tools.hpp"
+
+#include <Struct/Hook.h>
+#include "imgui/Font.h"
+
+
+
+inline static bool g_IsSetup = false;
+inline int prevWidth, prevHeight;
+
+
+inline void (*origInput)(void*, void*, void*);
+inline void myInput(void *thiz, void *ex_ab, void *ex_ac) {
+    origInput(thiz, ex_ab, ex_ac);
+    ImGui_ImplAndroid_HandleInputEvent((AInputEvent *)thiz);
+    return;
+}
+
+
+float density = -1;
+
+ImFont *font;
+
+
+
+void SetupImgui() {
+    // Setup Dear ImGui context
+    IMGUI_CHECKVERSION();
+    
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.DisplaySize = ImVec2((float)g_GlWidth, (float)g_GlHeight);
+    
+    ImGui_ImplOpenGL3_Init("#version 300 es");
+    
+    // We load the default font with increased size to improve readability on many devices with "high" DPI.
+    io.Fonts->AddFontFromMemoryTTF(const_cast<std::uint8_t*>(Custom), sizeof(Custom), 25.f, NULL, io.Fonts->GetGlyphRangesVietnamese());
+
+    // Arbitrary scale-up
+    ImGui::GetStyle().ScaleAllSizes(3.0f);
+}
+
+
+struct UnityEngine_Vector2_Fields {
+    float x;
+    float y;
+};
+
+struct UnityEngine_Vector2_o {
+    UnityEngine_Vector2_Fields fields;
+};
+
+enum TouchPhase {
+    Began = 0,
+    Moved = 1,
+    Stationary = 2,
+    Ended = 3,
+    Canceled = 4
+};
+
+struct UnityEngine_Touch_Fields {
+    int32_t m_FingerId;
+    struct UnityEngine_Vector2_o m_Position;
+    struct UnityEngine_Vector2_o m_RawPosition;
+    struct UnityEngine_Vector2_o m_PositionDelta;
+    float m_TimeDelta;
+    int32_t m_TapCount;
+    int32_t m_Phase;
+    int32_t m_Type;
+    float m_Pressure;
+    float m_maximumPossiblePressure;
+    float m_Radius;
+    float m_RadiusVariance;
+    float m_AltitudeAngle;
+    float m_AzimuthAngle;
+};
+
+
