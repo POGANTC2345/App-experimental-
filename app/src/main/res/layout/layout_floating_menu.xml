@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="290dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_floating_window"
+    android:padding="16dp"
+    android:elevation="12dp">
+
+    <!-- Header / Drag handle -->
+    <LinearLayout
+        android:id="@+id/header_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="12dp">
+
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/app_icon_foreground_1787778680309"
+            android:layout_marginEnd="8dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Proxy X Menu"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <ImageButton
+            android:id="@+id/btn_minimize"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:tint="@color/text_secondary"
+            android:contentDescription="Minimize" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#334155"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Mode Badge -->
+    <TextView
+        android:id="@+id/tv_overlay_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Modo: No-Root / Shizuku"
+        android:textColor="@color/status_green_text"
+        android:textSize="12sp"
+        android:background="@drawable/bg_badge"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Action 1: Shizuku Shell Ping -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_test_adb"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="⚡ Ejecutar ADB (Shizuku)"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Action 2: FPS / Performance Info -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_device_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📱 Info del Dispositivo"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Action 3: Stop Service -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_close_service"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cerrar Menú Flotante"
+        android:textColor="#F87171"
+        android:textSize="13sp"
+        style="@style/Widget.Material3.Button.OutlinedButton" />
+
+    <!-- Status Output -->
+    <TextView
+        android:id="@+id/tv_floating_log"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Menú activo. Arrastra desde el encabezado para moverlo."
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp"
+        android:layout_marginTop="8dp"
+        android:maxLines="3"
+        android:ellipsize="end" />
+
+</LinearLayout>
